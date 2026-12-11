@@ -2,7 +2,7 @@
 
 > **Know if a Solana token is safe — before you swap.**  
 > Built for **Long Tail: Consumer Apps with CoinGecko Data** (CoinGecko API × Superteam Solana Hackathon).  
-> **Demo Video (1080p)**: [Watch on YouTube](https://youtu.be/RfcGvkdpnAo)
+> **Live App**: [https://solclear.onrender.com](https://solclear.onrender.com) · **Demo Video (1080p)**: [Watch on YouTube](https://youtu.be/RfcGvkdpnAo)
 
 SolClear turns raw Solana DEX pools, order flow, and SPL token authorities into a **plain-English Pre-Swap Safety Receipt** (`CLEAR` / `CAUTION` / `DANGER`) that even a first-time crypto user can read in 10 seconds — no ten-tab trading terminal, no wallet signing required.
 

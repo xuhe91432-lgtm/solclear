@@ -4,6 +4,10 @@ import { useCallback, useEffect, useState } from "react";
 import { Activity, Loader2, Search, Shield, Wallet } from "lucide-react";
 import type { TokenSafetyReport, TrendingTokenCard } from "@/lib/types";
 import { formatPrice, formatUsdCompact } from "@/lib/verdict";
+import {
+  fetchTokenReportClientFallback,
+  fetchTrendingClientFallback,
+} from "@/lib/client-fallback";
 import { SafetyReceipt } from "./SafetyReceipt";
 import { WalletAuditView } from "./WalletAuditView";
 
@@ -60,11 +64,17 @@ export function SolClearApp({ initialMint }: { initialMint?: string }) {
     setError(null);
     try {
       const res = await fetch(`/api/token/${encodeURIComponent(cleaned)}`);
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Could not load token safety receipt");
+      let reportData: TokenSafetyReport;
+      if (res.ok) {
+        reportData = (await res.json()) as TokenSafetyReport;
+      } else if (res.status === 502 || res.status === 429) {
+        // Cloud shared-IP rate-limit fallback: query GeckoTerminal CORS API directly from client + server Solana RPC
+        reportData = await fetchTokenReportClientFallback(cleaned);
+      } else {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.error || "Could not load token safety receipt");
       }
-      setReport(data as TokenSafetyReport);
+      setReport(reportData);
       if (typeof window !== "undefined") {
         const nextUrl = `${window.location.pathname}?mint=${encodeURIComponent(cleaned)}`;
         window.history.replaceState(null, "", nextUrl);
@@ -80,9 +90,15 @@ export function SolClearApp({ initialMint }: { initialMint?: string }) {
   useEffect(() => {
     inspectToken(initialMint || PRESET_TOKENS[0].mint);
     fetch("/api/trending")
-      .then((r) => (r.ok ? r.json() : { tokens: [] }))
-      .then((d) => {
-        if (Array.isArray(d.tokens)) setTrending(d.tokens);
+      .then(async (r) => {
+        if (r.ok) {
+          const d = await r.json();
+          if (Array.isArray(d.tokens) && d.tokens.length > 0) return d.tokens as TrendingTokenCard[];
+        }
+        return fetchTrendingClientFallback();
+      })
+      .then((list) => {
+        if (Array.isArray(list) && list.length > 0) setTrending(list);
       })
       .catch(() => {});
   }, [initialMint, inspectToken]);

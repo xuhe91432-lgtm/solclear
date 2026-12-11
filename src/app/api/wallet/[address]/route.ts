@@ -25,7 +25,22 @@ export async function GET(
   try {
     const { solBalance, tokens } = await fetchSolanaWalletBalances(address);
     const mintsToQuery = [WRAPPED_SOL_MINT, ...tokens.map((t) => t.mint)];
-    const marketMap = await fetchMultiSolanaTokens(mintsToQuery);
+    let marketMap = new Map<
+      string,
+      {
+        name: string;
+        symbol: string;
+        imageUrl: string | null;
+        priceUsd: number | null;
+        reserveUsd: number | null;
+        volume24hUsd: number | null;
+      }
+    >();
+    try {
+      marketMap = await fetchMultiSolanaTokens(mintsToQuery);
+    } catch {
+      // If cloud shared IP is rate-limited without an API key, return on-chain balances gracefully
+    }
 
     const solMarket = marketMap.get(WRAPPED_SOL_MINT);
     const solPriceUsd = solMarket?.priceUsd ?? null;
