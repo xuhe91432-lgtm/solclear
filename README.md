@@ -1,7 +1,8 @@
 # SolClear — Zero-Jargon Pre-Swap Safety Receipt for Solana
 
 > **Know if a Solana token is safe — before you swap.**  
-> Built for **Long Tail: Consumer Apps with CoinGecko Data** (CoinGecko API × Superteam Solana Hackathon).
+> Built for **Long Tail: Consumer Apps with CoinGecko Data** (CoinGecko API × Superteam Solana Hackathon).  
+> **Demo Video (1080p)**: [Watch on YouTube](https://youtu.be/RfcGvkdpnAo)
 
 SolClear turns raw Solana DEX pools, order flow, and SPL token authorities into a **plain-English Pre-Swap Safety Receipt** (`CLEAR` / `CAUTION` / `DANGER`) that even a first-time crypto user can read in 10 seconds — no ten-tab trading terminal, no wallet signing required.
 
@@ -60,7 +61,7 @@ SolClear integrates directly with **Solana Mainnet** (`src/lib/solana.ts`) via `
 ### Run Locally
 
 ```bash
-git clone <REPO_URL>
+git clone https://github.com/xuhe91432-lgtm/solclear.git
 cd solclear
 cp .env.example .env.local   # Optional: add your COINGECKO_API_KEY
 npm install
