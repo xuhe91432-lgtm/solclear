@@ -12,6 +12,6 @@ jobs:
     steps:
       - name: Warm SolClear homepage and Solana Actions endpoint
         run: |
-          curl -fsS --max-time 60 "https://solclear.onrender.com/" > /dev/null
-          curl -fsS --max-time 60 "https://solclear.onrender.com/actions.json"
+          curl -fsS --max-time 60 --retry 3 --retry-delay 5 --retry-all-errors "https://solclear.onrender.com/" > /dev/null
+          curl -fsS --max-time 60 --retry 3 --retry-delay 5 --retry-all-errors "https://solclear.onrender.com/actions.json" > /dev/null
           echo "Keepalive OK at $(date -u)"
