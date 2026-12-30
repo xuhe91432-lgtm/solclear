@@ -1,9 +1,6 @@
 name: Keep Render Live (Hackathon Judging)
 
 on:
-  schedule:
-    # Ping every 5 minutes (buffers GitHub cron queue jitter) so Render Free stays warm during judging
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 jobs:
